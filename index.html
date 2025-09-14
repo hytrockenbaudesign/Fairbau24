@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fairbau24 – Trockenbau, Pflaster & Gartenbau | Kostenloses Angebot</title>
+  <meta name="description" content="Zuverlässige Bauleistungen: Trockenbau, Pflastersteine, Gartenarbeiten, Zäune & Putzarbeiten im Sauerland. Jetzt kostenloses Angebot anfragen." />
+  <meta property="og:title" content="Fairbau24 – Bauleistungen im Sauerland" />
+  <meta property="og:description" content="Trockenbau, Pflaster, Gartenbau, Zäune, Putz – fair & zuverlässig. Holen Sie sich Ihr kostenloses Angebot." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fairbau24.netlify.app" />
+  <meta property="og:image" content="images/hero.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#121923; --muted:#7d8aa0; --fg:#eaf1ff; --acc:#5ac568; --acc-2:#4aa8ff; --warn:#f59e0b; --ok:#10b981; --err:#ef4444;
+      --radius:18px; --shadow:0 10px 40px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b0f14 0%,#0e1620 100%);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif}
+    img{max-width:100%;display:block;border-radius:12px}
+    a{color:var(--acc-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px}
+
+    .navbar{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 24px;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center;position:absolute;left:50%;transform:translateX(-50%);z-index:5;}
+    .brand-logo{width:38px;height:38px;border-radius:10px;box-shadow:var(--shadow)}
+    .brand h1{font-size:20px;margin:0;font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif;letter-spacing:.3px;}
+    .cta-top{display:flex;gap:10px;justify-self:end}
+    .btn{cursor:pointer;appearance:none;border:0;padding:12px 16px;border-radius:12px;font-weight:600}
+    .btn-primary{background:var(--acc);color:#03200a}
+    .btn-secondary{background:transparent;color:var(--fg);border:1px solid #2a3647}
+    .btn-block{width:100%}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+
+    /* HERO background */
+    .hero{position:relative; min-height: 58vh; display:flex; align-items:center; overflow:hidden; border-radius: var(--radius); margin: 0 24px; }
+    .hero::before{content:''; position:absolute; inset:0; background: url('images/hero.jpg') center 38%/cover no-repeat; transform: scale(1.02);}
+    .hero::after{content:''; position:absolute; inset:0; background: linear-gradient(90deg, rgba(11,15,20,.40) 0%, rgba(11,15,20,.20) 55%, rgba(11,15,20,.06) 100%);}
+    .hero-inner{position:relative; z-index:1; padding: 36px; max-width: 760px;}
+    .hero h2{font-size:42px;line-height:1.1;margin:6px 0 12px; text-shadow: 0 2px 12px rgba(0,0,0,.45);}
+    .hero p{color:#d6e3fb;margin:0 0 18px;font-size:18px; text-shadow: 0 2px 12px rgba(0,0,0,.45);}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(22,32,43,.78);-webkit-backdrop-filter: blur(8px);backdrop-filter: blur(8px);border:1px solid rgba(255,255,255,.15);color:#c9d6ea;padding:8px 12px;border-radius:999px;font-size:14px}
+
+    .section{padding:36px 24px}
+    .section h2{margin:0 0 8px}
+    .section p{margin:0 0 18px;color:var(--muted)}
+
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+
+    .card{background:linear-gradient(180deg,#111924,#0c131c);border:1px solid #1c2836;padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h3{margin:8px 0 4px;font-size:18px}
+    .muted{color:var(--muted)}
+
+    /* Portfolio sections */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .portfolio-grid img{width:100%;height:240px;object-fit:cover;border-radius:12px;border:1px solid #1c2836}
+    .portfolio-grid img.keep-text{object-fit:contain;background:#0d1420;padding:4px}
+    .portfolio-title{font-size:22px;margin:0 0 8px}
+    .portfolio-intro{color:var(--muted); margin:0 0 16px}
+
+    .faq details{background:#0f1722;border:1px solid #233247;border-radius:12px;padding:14px}
+    .faq summary{font-weight:600;cursor:pointer}
+
+    .footer{color:#8fa2bf;font-size:14px}
+
+    @media (max-width: 900px){
+      /* Header stacking for iPhones */
+      .brand{position:static; transform:none; justify-self:start}
+      .navbar{grid-template-columns: 1fr; padding:10px 16px; gap:10px}
+      .cta-top{justify-self:stretch; display:grid; grid-template-columns:1fr 1fr; gap:10px}
+      .btn{padding:12px 14px; font-size:15px}
+      .brand h1{font-size:18px}
+      .brand-logo{width:34px;height:34px}
+
+      .hero{min-height:66vh}
+      .hero::before{background-position:center 42%;}
+      .hero::after{background: linear-gradient(180deg, rgba(11,15,20,.65) 0%, rgba(11,15,20,.52) 40%, rgba(11,15,20,.30) 100%);}
+      .hero h2{font-size:8.5vw}
+      .hero p{font-size:4.2vw}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+      .portfolio-grid img{height:200px}
+    }
+    @media (max-width: 380px){
+      .cta-top{grid-template-columns:1fr}
+    }
+    @media (max-width: 520px){
+      .hero{min-height:70vh; margin: 0 14px; border-radius:16px}
+      .hero::before{background-position:center 55%;}
+      .hero::after{background:
+        linear-gradient(180deg, rgba(11,15,20,.72) 0%, rgba(11,15,20,.58) 45%, rgba(11,15,20,.28) 100%),
+        radial-gradient(420px 160px at 18% 18%, rgba(11,15,20,.55), transparent 60%);}
+      .hero-inner{padding:20px; max-width: 95%}
+      .hero h2{font-size:9.6vw; line-height:1.05}
+      .hero p{font-size:4.6vw}
+      .portfolio-grid{grid-template-columns:1fr}
+      .portfolio-grid img{height:220px}
+    }
+  
+  /* Cookie FAB */
+  #cookieFab{position:fixed;right:12px;bottom:96px;z-index:2147483647;background:#111924;border:1px solid #1c2836;color:#eaf1ff;border-radius:999px;padding:12px 16px;box-shadow:0 8px 28px rgba(0,0,0,.6);font-weight:700;cursor:pointer;display:none;pointer-events:auto;touch-action:manipulation}
+  @media (max-width: 740px){
+    #cookieFab{display:block}
+  }
+
+  </style>
+
+  <!-- Consent Mode v2 default (denied) + GA4 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'denied',
+      'security_storage': 'granted'
+    });
+    gtag('set', 'url_passthrough', true);
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-35YEENC5CB"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-35YEENC5CB', { 'anonymize_ip': true });
+  </script>
+</head>
+<body>
+  <button id="cookieFab" onclick="openCookieBanner();" aria-label="Cookie-Einstellungen öffnen">Cookies</button>
+  <header class="navbar">
+    <div class="brand">
+      <svg class="brand-logo" aria-hidden="true" viewBox="0 0 48 48" role="img">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="#6ee7b7"/></linearGradient></defs>
+        <path d="M6 22 L24 8 L42 22" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 22 v16 h24 v-16" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="21" y="28" width="6" height="10" rx="2" fill="url(#g)"/>
+      </svg>
+      <h1>Fairbau24</h1>
+    </div>
+    <div class="cta-top">
+      <a class="btn btn-secondary" href="tel:+4915143118755">Anrufen</a>
+      <a class="btn btn-primary" href="#kontakt">Angebot anfragen</a>
+    </div>
+  </header>
+
+  <!-- HERO background -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge">✅ Kostenlose Besichtigung • Schnelle Terminvergabe</span>
+      <h2>Trockenbau, Pflaster & Gartenbau<br>im <span style="color:var(--acc)">Sauerland und Umgebung</span></h2>
+      <p>Wir übernehmen zuverlässige Bauleistungen: Trockenbau, Pflastersteine, Gartenarbeiten, Zäune und Putzarbeiten. Fair, sauber, termintreu.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="#kontakt">Jetzt kostenloses Angebot</a>
+        <a class="btn btn-secondary" href="#portfolio">Projekte ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- LEISTUNGEN kurz -->
+    <section id="leistungen" class="section">
+      <h2>Unsere Leistungen</h2>
+      <p class="muted">Kompetent in kleinen bis mittleren Projekten – transparent kalkuliert.</p>
+      <div class="grid grid-3">
+        <div class="card"><h3>Trockenbau & Renovierung</h3><p class="muted">Wände, Decken, Profile, Spachteln und saubere Übergänge.</p></div>
+        <div class="card"><h3>Pflaster & Wege</h3><p class="muted">Einfahrten, Terrassen und Gartenwege inkl. Randsteine.</p></div>
+        <div class="card"><h3>Garten & Zäune</h3><p class="muted">Rasen, Beete, Sichtschutz & Zaunmontage.</p></div>
+        <div class="card"><h3>Putzarbeiten</h3><p class="muted">Unterputz, Oberputz, Scheibenputz, Innen- & Außenputz sowie Ausbesserungen und Feinputz.</p></div>
+        <div class="card"><h3>Schnelle Termine</h3><p class="muted">Flexible Planung, kurze Wege, direkte Kommunikation.</p></div>
+        <div class="card"><h3>Festpreis-Angebote</h3><p class="muted">Transparente Kosten und unschlagbare Preise – dank unserer Zusammenarbeit mit erfahrenen osteuropäischen Partnerfirmen.</p></div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO Abschnitte -->
+    <section id="portfolio" class="section">
+      <h2>Ausgewählte Projekte</h2>
+      <p class="muted">Ein Blick in unsere Arbeiten – sauber geplant, präzise umgesetzt.</p>
+    </section>
+    <section class="section">
+      <h3 class="portfolio-title">Unsere Trockenbau‑Projekte</h3>
+      <p class="portfolio-intro">Ein Auszug aus aktuellen Baustellen – weitere Beispiele auf Anfrage.</p>
+      <div class="portfolio-grid">
+        <img class="" src="images/trockenbau-1/10.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/11.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/12.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/13.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/14.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/15.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/16.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/17.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/18.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/2.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/3.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/4.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/5.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/6.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/7.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/8.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+        <img class="" src="images/trockenbau-1/9.png" alt="Unsere Trockenbau‑Projekte – Projektbild">
+      </div>
+    </section>
+    <section class="section">
+      <h3 class="portfolio-title">Badezimmer – Neu gedacht & sauber umgesetzt</h3>
+      <p class="portfolio-intro">Ein Auszug aus aktuellen Baustellen – weitere Beispiele auf Anfrage.</p>
+      <div class="portfolio-grid">
+        <img class="" src="images/badezimmer-renovierung/1.png" alt="Badezimmer – Neu gedacht & sauber umgesetzt – Projektbild">
+        <img class="" src="images/badezimmer-renovierung/2.png" alt="Badezimmer – Neu gedacht & sauber umgesetzt – Projektbild">
+        <img class="" src="images/badezimmer-renovierung/3.png" alt="Badezimmer – Neu gedacht & sauber umgesetzt – Projektbild">
+        <img class="" src="images/badezimmer-renovierung/4.png" alt="Badezimmer – Neu gedacht & sauber umgesetzt – Projektbild">
+        <img class="" src="images/badezimmer-renovierung/5.png" alt="Badezimmer – Neu gedacht & sauber umgesetzt – Projektbild">
+        <img class="" src="images/badezimmer-renovierung/6.png" alt="Badezimmer – Neu gedacht & sauber umgesetzt – Projektbild">
+        <img class="" src="images/badezimmer-renovierung/7.png" alt="Badezimmer – Neu gedacht & sauber umgesetzt – Projektbild">
+        <img class="" src="images/badezimmer-renovierung/8.png" alt="Badezimmer – Neu gedacht & sauber umgesetzt – Projektbild">
+      </div>
+    </section>
+    <section class="section">
+      <h3 class="portfolio-title">Bodenbeläge – Präzise verlegt</h3>
+      <p class="portfolio-intro">Ein Auszug aus aktuellen Baustellen – weitere Beispiele auf Anfrage.</p>
+      <div class="portfolio-grid">
+        <img class="" src="images/bodenbelage/1.png" alt="Bodenbeläge – Präzise verlegt – Projektbild">
+        <img class="" src="images/bodenbelage/2.png" alt="Bodenbeläge – Präzise verlegt – Projektbild">
+        <img class="" src="images/bodenbelage/3.png" alt="Bodenbeläge – Präzise verlegt – Projektbild">
+        <img class="" src="images/bodenbelage/4.png" alt="Bodenbeläge – Präzise verlegt – Projektbild">
+        <img class="" src="images/bodenbelage/5.png" alt="Bodenbeläge – Präzise verlegt – Projektbild">
+        <img class="" src="images/bodenbelage/6.png" alt="Bodenbeläge – Präzise verlegt – Projektbild">
+        <img class="" src="images/bodenbelage/7.png" alt="Bodenbeläge – Präzise verlegt – Projektbild">
+        <img class="" src="images/bodenbelage/8.png" alt="Bodenbeläge – Präzise verlegt – Projektbild">
+        <img class="" src="images/bodenbelage/9.png" alt="Bodenbeläge – Präzise verlegt – Projektbild">
+      </div>
+    </section>
+    <section class="section">
+      <h3 class="portfolio-title">Putzarbeiten – Unterputz, Oberputz & Scheibenputz</h3>
+      <p class="portfolio-intro">Ein Auszug aus aktuellen Baustellen – weitere Beispiele auf Anfrage.</p>
+      <div class="portfolio-grid">
+        <img class="" src="images/auen-und-innenputz/1.png" alt="Putzarbeiten – Unterputz, Oberputz & Scheibenputz – Projektbild">
+        <img class="" src="images/auen-und-innenputz/2.png" alt="Putzarbeiten – Unterputz, Oberputz & Scheibenputz – Projektbild">
+        <img class="" src="images/auen-und-innenputz/3.png" alt="Putzarbeiten – Unterputz, Oberputz & Scheibenputz – Projektbild">
+        <img class="" src="images/auen-und-innenputz/4.png" alt="Putzarbeiten – Unterputz, Oberputz & Scheibenputz – Projektbild">
+        <img class="" src="images/auen-und-innenputz/5.png" alt="Putzarbeiten – Unterputz, Oberputz & Scheibenputz – Projektbild">
+        <img class="" src="images/auen-und-innenputz/6.png" alt="Putzarbeiten – Unterputz, Oberputz & Scheibenputz – Projektbild">
+        <img class="" src="images/auen-und-innenputz/7.png" alt="Putzarbeiten – Unterputz, Oberputz & Scheibenputz – Projektbild">
+        <img class="" src="images/auen-und-innenputz/8.png" alt="Putzarbeiten – Unterputz, Oberputz & Scheibenputz – Projektbild">
+      </div>
+    </section>
+    <section class="section">
+      <h3 class="portfolio-title">Pflaster & Wege – Robust und schön</h3>
+      <p class="portfolio-intro">Ein Auszug aus aktuellen Baustellen – weitere Beispiele auf Anfrage.</p>
+      <div class="portfolio-grid">
+        <img class="" src="images/pflasterarbeiten/1.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+        <img class="" src="images/pflasterarbeiten/10.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+        <img class="" src="images/pflasterarbeiten/2.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+        <img class="" src="images/pflasterarbeiten/3.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+        <img class="" src="images/pflasterarbeiten/4.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+        <img class="" src="images/pflasterarbeiten/5.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+        <img class="" src="images/pflasterarbeiten/6.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+        <img class="" src="images/pflasterarbeiten/7.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+        <img class="" src="images/pflasterarbeiten/8.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+        <img class="" src="images/pflasterarbeiten/9.png" alt="Pflaster & Wege – Robust und schön – Projektbild">
+      </div>
+    </section>
+    <section class="section">
+      <h3 class="portfolio-title">Zaunbau – Stabil, gerade, ordentlich</h3>
+      <p class="portfolio-intro">Ein Auszug aus aktuellen Baustellen – weitere Beispiele auf Anfrage.</p>
+      <div class="portfolio-grid">
+        <img class="" src="images/zaun/1.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/10.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/11.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/12.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/13.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/2.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/3.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/4.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/5.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/6.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/7.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/8.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+        <img class="" src="images/zaun/9.png" alt="Zaunbau – Stabil, gerade, ordentlich – Projektbild">
+      </div>
+    </section>
+    <section class="section">
+      <h3 class="portfolio-title">Gartenarbeit & Gestaltung</h3>
+      <p class="portfolio-intro">Ein Auszug aus aktuellen Baustellen – weitere Beispiele auf Anfrage.</p>
+      <div class="portfolio-grid">
+        <img class="" src="images/garten/1.png" alt="Gartenarbeit & Gestaltung – Projektbild">
+        <img class="" src="images/garten/2.png" alt="Gartenarbeit & Gestaltung – Projektbild">
+        <img class="" src="images/garten/3.png" alt="Gartenarbeit & Gestaltung – Projektbild">
+        <img class="" src="images/garten/4.png" alt="Gartenarbeit & Gestaltung – Projektbild">
+        <img class="" src="images/garten/5.png" alt="Gartenarbeit & Gestaltung – Projektbild">
+        <img class="" src="images/garten/6.png" alt="Gartenarbeit & Gestaltung – Projektbild">
+        <img class="" src="images/garten/7.png" alt="Gartenarbeit & Gestaltung – Projektbild">
+        <img class="" src="images/garten/8.png" alt="Gartenarbeit & Gestaltung – Projektbild">
+        <img class="" src="images/garten/9.png" alt="Gartenarbeit & Gestaltung – Projektbild">
+      </div>
+    </section>
+    <section class="section">
+      <h3 class="portfolio-title">Malerarbeiten – Saubere Kanten, starke Flächen</h3>
+      <p class="portfolio-intro">Ein Auszug aus aktuellen Baustellen – weitere Beispiele auf Anfrage.</p>
+      <div class="portfolio-grid">
+        <img class="" src="images/malerarbeiten/1.png" alt="Malerarbeiten – Saubere Kanten, starke Flächen – Projektbild">
+        <img class="" src="images/malerarbeiten/2.png" alt="Malerarbeiten – Saubere Kanten, starke Flächen – Projektbild">
+        <img class="" src="images/malerarbeiten/3.png" alt="Malerarbeiten – Saubere Kanten, starke Flächen – Projektbild">
+        <img class="" src="images/malerarbeiten/4.png" alt="Malerarbeiten – Saubere Kanten, starke Flächen – Projektbild">
+        <img class="" src="images/malerarbeiten/5.png" alt="Malerarbeiten – Saubere Kanten, starke Flächen – Projektbild">
+        <img class="" src="images/malerarbeiten/6.png" alt="Malerarbeiten – Saubere Kanten, starke Flächen – Projektbild">
+        <img class="" src="images/malerarbeiten/7.png" alt="Malerarbeiten – Saubere Kanten, starke Flächen – Projektbild">
+      </div>
+    </section>
+
+    <!-- KONTAKT (WhatsApp & Anruf) -->
+    <section id="kontakt" class="section card">
+      <div class="grid grid-2">
+        <div>
+          <h2>Kontakt</h2>
+          <p class="muted">Am schnellsten über WhatsApp oder per Anruf. Keine Formulare – direkt & unkompliziert.</p>
+          <div class="card">
+            <h3 style="display:flex;align-items:center;gap:10px;">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.91 11.91 0 0 0 12.06 0 11.97 11.97 0 0 0 .09 12.12C.09 13.9.55 15.63 1.4 17.2L0 24l6.96-1.81c1.52.83 3.24 1.27 5 1.27h.05a12.03 12.03 0 0 0 8.51-3.52 12 12 0 0 0 .1-16.46ZM12 21.28h-.04c-1.52 0-3.01-.4-4.32-1.16l-.31-.18-4.13 1.07 1.1-4.03-.2-.33A9.24 9.24 0 0 1 2.73 12C2.7 6.99 6.88 2.76 11.94 2.76c2.43 0 4.72.95 6.44 2.68a9.18 9.18 0 0 1 .08 12.95A9.16 9.16 0 0 1 12 21.28Zm5.3-6.88c-.29-.15-1.71-.84-1.98-.93-.27-.1-.47-.15-.66.15-.2.3-.76.93-.94 1.12-.17.2-.35.22-.64.08-.29-.15-1.22-.45-2.33-1.43-.86-.74-1.44-1.65-1.6-1.93-.17-.3-.02-.46.13-.61.14-.14.3-.37.45-.55.15-.2.2-.33.29-.54.1-.2.05-.38-.03-.54-.08-.15-.66-1.57-.9-2.14-.24-.58-.48-.5-.66-.5-.17 0-.37-.02-.57-.02-.2 0-.52.08-.8.38-.27.3-1.06 1.03-1.06 2.5 0 1.47 1.08 2.9 1.24 3.1.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.38.2 1.9.12.58-.09 1.8-.74 2.05-1.46.26-.73.26-1.37.19-1.5-.07-.13-.26-.2-.55-.35Z"/></svg>
+              Schneller über WhatsApp
+            </h3>
+            <p class="muted">Optional: kurze Nachricht vorab eingeben. Im Chat wird automatisch <strong>„Fairbau24 – “</strong> vorangestellt.</p>
+            <div style="display:grid;gap:10px">
+              <textarea id="waMessage" placeholder="Ihre Nachricht (optional) – z. B. 'Pflasterarbeiten an Einfahrt, ca. 30 m²'"></textarea>
+              <a id="waBtn" class="btn btn-secondary btn-block" href="#">WhatsApp öffnen</a>
+            </div>
+          </div>
+          <div style="height:12px"></div>
+          <a class="btn btn-secondary btn-block" href="tel:+4915143118755">Oder: Jetzt anrufen</a>
+          <p class="muted" style="margin-top:12px">Mo–Fr 8–18 Uhr</p>
+        </div>
+        <div>
+          <div class="card">
+            <h3>Adresse</h3>
+            <p class="muted">Fairbau24<br/>Bundesstraße 145<br/>59909 Bestwig</p>
+            <p class="muted">☎ <a href="tel:+4915143118755">+49 151 43118755</a><br/>✉ <a href="mailto:h.y.trockenbau.design@gmail.com">h.y.trockenbau.design@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="sticky-cta">
+        <a class="btn btn-primary btn-block" href="#kontakt">WhatsApp schreiben →</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="section footer">
+      <div class="grid grid-3">
+        <div>
+          <strong>Fairbau24</strong><br/>
+          Bundesstraße 145<br/>
+          59909 Bestwig
+        </div>
+        <div>
+          <div>☎ <a href="tel:+4915143118755">+49 151 43118755</a></div>
+          <div>✉ <a href="mailto:h.y.trockenbau.design@gmail.com">h.y.trockenbau.design@gmail.com</a></div>
+        </div>
+        <div>
+          <a href="impressum.html">Impressum</a> • <a href="datenschutz.html">Datenschutzerklärung</a> • <a id="cookiePrefs" href="javascript:void(0)" onclick="openCookieBanner();">Cookie‑Einstellungen</a>
+          <div style="margin-top:8px">© 2025 Fairbau24. Alle Rechte vorbehalten.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- LocalBusiness Schema.org -->
+  <script type="application/ld+json">
+  {{
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Fairbau24",
+    "areaServed": "Sauerland",
+    "address": {{"@type":"PostalAddress","addressLocality":"Bestwig","postalCode":"59909","streetAddress":"Bundesstraße 145"}},
+    "telephone": "+4915143118755",
+    "email": "h.y.trockenbau.design@gmail.com",
+    "url": "https://fairbau24.netlify.app",
+    "description": "Trockenbau, Pflasterarbeiten, Gartenarbeiten, Zäune & Putzarbeiten.",
+    "openingHours": "Mo-Fr 08:00-18:00"
+  }}
+  </script>
+
+  <!-- Cookie Banner -->
+  <div id="cookieBanner" style="position:fixed;inset:auto 12px 12px 12px;z-index:9999;background:linear-gradient(180deg,#111924,#0c131c);border:1px solid #1c2836;color:#eaf1ff;padding:14px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:none">
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <div style="flex:1">
+        <strong>Cookies & Analyse</strong>
+        <p class="muted" style="margin:6px 0 0">Wir verwenden Google Analytics, um Nutzung & Reichweite zu messen. Erst nach Ihrer Zustimmung werden Cookies gesetzt.</p>
+        <p style="margin:6px 0 0;font-size:13px"><a href="datenschutz.html">Datenschutzerklärung</a> • <a id="cookiePrefs" href="javascript:void(0)" onclick="openCookieBanner();">Cookie‑Einstellungen</a></p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="cookieDecline" class="btn btn-secondary" style="white-space:nowrap">Ablehnen</button>
+        <button id="cookieAccept" class="btn btn-primary" style="white-space:nowrap">Zustimmen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+// Cookie Banner logic
+    (function(){ 
+      const key='fairbau24-consent-v1';
+      const banner=document.getElementById('cookieBanner');
+      function showBanner(){
+        try{ localStorage.removeItem(key); }catch(_){}
+        if(banner){ banner.style.display='block'; banner.setAttribute('aria-live','polite'); banner.setAttribute('role','dialog'); }
+      }
+      function hideBanner(){
+        if(banner){ banner.style.display='none'; }
+      }
+      function afterGrant(){
+        try{ gtag('config','G-35YEENC5CB', { 'anonymize_ip': true }); }catch(e){}
+        try{ gtag('event','page_view'); }catch(e){}
+      }
+      // Initial state
+      try{ const stored=localStorage.getItem(key); if(!stored) showBanner(); }catch(e){ showBanner(); }
+      // Click handlers with delegation (covers footer link + FAB)
+      document.addEventListener('click', function(e){
+        const t = e.target;
+        if(!t) return;
+        const isPrefs = t.id === 'cookiePrefs' || (t.closest && t.closest('#cookiePrefs'));
+        const isFab   = t.id === 'cookieFab'   || (t.closest && t.closest('#cookieFab'));
+        const isAccept = t.id === 'cookieAccept';
+        const isDecline= t.id === 'cookieDecline';
+        if(isPrefs || isFab){
+          e.preventDefault(); e.stopPropagation();
+          showBanner(); return;
+        }
+        if(isAccept){
+          e.preventDefault(); e.stopPropagation();
+          gtag('consent','update',{ 'analytics_storage':'granted','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','functionality_storage':'granted' });
+          try{ localStorage.setItem(key,'granted'); }catch(e){}
+          hideBanner(); afterGrant(); try{ gtag('event','debug_ping',{source:'cookie_grant'}); }catch(e){}; return;
+        }
+        if(isDecline){
+          e.preventDefault(); e.stopPropagation();
+          gtag('consent','update',{ 'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','functionality_storage':'denied' });
+          try{ localStorage.setItem(key,'denied'); }catch(e){}
+          hideBanner(); return;
+        }
+      }, true);
+      // Optional: open via URL ?cookies=1
+      if(new URLSearchParams(location.search).get('cookies') === '1'){ showBanner(); }
+    })();
+
+    // WhatsApp Link:
+ "Fairbau24 – " + Nutzer-Nachricht
+    const waBtn = document.getElementById('waBtn');
+    const waMsg = document.getElementById('waMessage');
+    const waPhone = '4915143118755';
+    function waText(){ 
+      const m = (waMsg?.value || '').trim(); 
+      const t = m ? ('Fairbau24 – ' + m) : 'Fairbau24';
+      return 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(t);
+    }
+    function setWa(){ if(waBtn) waBtn.href = waText(); }
+    if(waMsg){ waMsg.addEventListener('input', setWa); }
+    setWa();
+
+    // Event Tracking: WhatsApp & Calls
+    (function(){ 
+      function sendEvent(name, params){ 
+        if (typeof gtag === 'function') gtag('event', name, params || {{}}); 
+      }
+      if(waBtn) waBtn.addEventListener('click', function(){{ 
+        sendEvent('click_whatsapp', {{ location: 'kontakt' }}); 
+      }});
+      document.querySelectorAll('a[href^="tel:"]').forEach(function(a){{ 
+        a.addEventListener('click', function(){{ 
+          sendEvent('click_call', {{ href: a.getAttribute('href') }}); 
+        }});
+      }});
+    })();
+  </script>
+</body>
+</html>
